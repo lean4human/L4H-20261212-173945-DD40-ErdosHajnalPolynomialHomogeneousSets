@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $m$, do there exist a real number $c>0$ and an integer threshold $N\\ge 0$, both depending only on $m$,",
+      "id": "uniform-parameters",
+      "lean_fragment": "∀ m : ℕ, ∃ c : ℝ, 0 < c ∧\n  ∃ N : ℕ, ∀ (H : SimpleGraph (Fin m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, undirected and simple.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (H : SimpleGraph (Fin m)) (n : ℕ), N ≤ n →\n    ∀ G : SimpleGraph (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $m$-vertex graph $H$ and every $n$-vertex graph $G$ with $n\\ge N$",
+      "id": "host-threshold",
+      "lean_fragment": "∀ (H : SimpleGraph (Fin m)) (n : ℕ), N ≤ n →\n    ∀ G : SimpleGraph (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An induced copy of $H$ in $G$ is an injective map $f\\colon V(H)\\to V(G)$ that preserves adjacency and nonadjacency.",
+      "id": "induced-copy",
+      "lean_fragment": "∃ f : Fin m ↪ Fin n, ∀ u v : Fin m,\n        H.Adj u v ↔ G.Adj (f u) (f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if $G$ contains no induced copy of $H$, then $G$ contains a clique or an independent set of at least $n^c$ vertices.",
+      "id": "forbidden-copy",
+      "lean_fragment": "(¬ ∃ f : Fin m ↪ Fin n, ∀ u v : Fin m,\n        H.Adj u v ↔ G.Adj (f u) (f v)) →\n      ∃ S : Finset (Fin n), Real.rpow (n : ℝ) c ≤ (S.card : ℝ) ∧\n        ((∀ u ∈ S, ∀ v ∈ S, u ≠ v → G.Adj u v) ∨\n         (∀ u ∈ S, ∀ v ∈ S, u ≠ v → ¬ G.Adj u v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The size of either set is compared with the real power $n^c$.",
+      "id": "size-bound",
+      "lean_fragment": "∃ S : Finset (Fin n), Real.rpow (n : ℝ) c ≤ (S.card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A clique is a vertex set in which every two distinct vertices are adjacent. An independent set is a vertex set in which every two distinct vertices are nonadjacent.",
+      "id": "homogeneous-set",
+      "lean_fragment": "((∀ u ∈ S, ∀ v ∈ S, u ≠ v → G.Adj u v) ∨\n         (∀ u ∈ S, ∀ v ∈ S, u ≠ v → ¬ G.Adj u v))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aa63a0c1778ca9978ca4539099b5b2528a683942",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the full Erdős–Hajnal conjecture for finite simple graphs. At each forbidden order it requires a common positive exponent and threshold. Finitely many graphs occur at that order, so this is equivalent to the usual formulation with constants depending on the individual forbidden graph.",
+      "credit": "Paul Erdős and András Hajnal proposed the conjecture in 1977 and introduced a weaker general bound. Matija Bucić, Tung Nguyen, Alex Scott and Paul Seymour improved that bound. Alon, Pach and Solymosi supplied the substitution reduction. Maria Chudnovsky and Shmuel Safra resolved the bull, Maria Chudnovsky, Alex Scott, Paul Seymour and Sophie Spirkl resolved the five-cycle, and Tung Nguyen, Alex Scott and Paul Seymour completed the five-vertex case with the five-vertex path. Tung H. Nguyen proved the case of all paths in a 2026 preprint that acknowledges independent work by Google Research and DeepMind on paths. Thomas F. Bloom compiled Problem 61. The Formal Conjectures authors provided the upstream Lean statement.",
+      "motivation": "Every large graph has a clique or independent set of logarithmic size. Erdős and Hajnal asked whether forbidding any fixed induced graph raises this guarantee to a positive power of the host order.",
+      "statement": "For every nonnegative integer $m$, do there exist a real number $c>0$ and an integer threshold $N\\ge 0$, both depending only on $m$, with the following property? For every $m$-vertex graph $H$ and every $n$-vertex graph $G$ with $n\\ge N$, if $G$ contains no induced copy of $H$, then $G$ contains a clique or an independent set of at least $n^c$ vertices.",
+      "title": "Erdős–Hajnal conjecture on large cliques or independent sets"
+    },
+    "zh": {
+      "contribution": "冻结目标表达有限简单图的完整 Erdős–Hajnal 猜想。每个被禁图的顶点数对应一组共同的正指数和阈值。同一顶点数只有有限多个图，因此这与允许常数依赖具体被禁图的常见表述等价。",
+      "credit": "Paul Erdős 和 András Hajnal 于 1977 年提出猜想，并给出较弱的一般下界。Matija Bucić、Tung Nguyen、Alex Scott 和 Paul Seymour 改进了这一界。Alon、Pach 和 Solymosi 给出顶点替换归约，Maria Chudnovsky 和 Shmuel Safra 解决了公牛图，Maria Chudnovsky、Alex Scott、Paul Seymour 和 Sophie Spirkl 解决了五环，Tung Nguyen、Alex Scott 和 Paul Seymour 解决了五顶点路径，从而补齐五顶点图。Tung H. Nguyen 在 2026 年预印本中解决了任意路径情形，并注明 Google Research 和 DeepMind 团队关于路径的同期独立工作。Thomas F. Bloom 编纂了第 61 题。Formal Conjectures 作者提供了上游 Lean 陈述。",
+      "motivation": "任意足够大的图都有一个对数规模的团或独立集。Erdős 和 Hajnal 问，禁止任意固定图作为诱导子图，能否把这一保证提高到宿主图顶点数的正幂。",
+      "statement": "对每个非负整数 $m$，是否存在仅依赖于 $m$ 的实数 $c>0$ 和整数阈值 $N\\ge 0$，使得对每个有 $m$ 个顶点的图 $H$，以及每个有 $n$ 个顶点且 $n\\ge N$ 的图 $G$，若 $G$ 不含 $H$ 的诱导副本，则 $G$ 含有一个至少有 $n^c$ 个顶点的团或独立集？",
+      "title": "Erdős–Hajnal 猜想中的大团或大独立集"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-173945-DD40-ErdosHajnalPolynomialHomogeneousSets",
+  "review_scope": {
+    "boundary_cases": "Allow m = 0. The empty H embeds everywhere. For n = 0 a positive power of zero is zero and the empty set suffices, and for n = 1 the singleton suffices. For 2 ≤ n < N the all-orders form follows by reducing the exponent to make the bound at most two throughout this finite interval.",
+    "correspondence": {
+      "conclusion": "Some finite set of host vertices has real cardinality at least n^c and is pairwise adjacent or pairwise nonadjacent.",
+      "correspondence": "Take the contrapositive of the strengthened embedding implication on p. 95. Upstream Erdos61.erdos_61 and IsErdosHajnalLowerBound express eventuality for each H. For fixed m, finite min/max gives common c and N. In the other direction, instantiate at the order of H and relabel finite vertices. The adjacency biconditional is comap equality, and the existence of a homogeneous set of the required size is equivalent to the disjunction of maximum-size bounds. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/61.lean#L39-L51",
+      "definitions": "Printed p. 81 defines the graph spanned by a vertex set using all edges of the host on that set. This is the induced graph. Homogeneity for the two edge colors is a clique or independent set in the host.",
+      "hypotheses": "For every nonnegative order m, pick a positive real c and a natural threshold N. For each H on m vertices and host G on n vertices, assume n ≥ N and absence of an induced embedding of H.",
+      "reviewer": "site-review-Xrc1_XPvT6Rl2tdARByXIEvO4MLR0pt_Zy3ka2iK9RU",
+      "scope": "Bloom #61 has one general question. The improved lower bounds and named forbidden-graph cases are progress on it. Nguyen's Theorem 1.2 settles paths and 1.3 settles two further families, and the paragraph after Conjecture 1.1 explicitly records the unrestricted conjecture as open on 2026-10-20. https://www.erdosproblems.com/61 https://arxiv.org/html/2610.24887v2#S1.p2.1",
+      "source_statement": "Erdős and Hajnal, On spanned subgraphs of graphs (1977), §4 final paragraph, printed p. 95, PDF p. 16. The proposed replacement is n raised to ε_k. The preceding assertion takes all forbidden graphs of order k and all sufficiently large hosts satisfying the negative partition relation. https://old.renyi.hu/~p_erdos/1977-19.pdf#page=16"
+    },
+    "dependencies": "Mathlib supplies SimpleGraph, Fin, embedding, Finset, and Real.rpow. The correspondence uses elementary finite relabeling, finite min/max, monotonicity in the exponent at n ≥ 1, and the characterization of clique and independence numbers by finite maxima. The fixed Formal Conjectures source provides the corresponding statement.",
+    "domains": "Finite simple undirected graphs up to relabeling to Fin m and Fin n. The size comparison is in ℝ, using a positive real exponent and no integrality or rounding constraint on the power.",
+    "nonvacuity": "Every finite threshold leaves arbitrarily large orders. For example, H equal to the two-vertex edge leaves arbitrarily large edgeless hosts. A positive exponent demands unbounded witness sizes.",
+    "preparer": "site-publication-aa63a0c1778ca9978ca4539099b5b2528a683942",
+    "reviewer": "site-review-Xrc1_XPvT6Rl2tdARByXIEvO4MLR0pt_Zy3ka2iK9RU",
+    "source_sha256": "51b6dc0c7685d83f13b6a0a9cf4e28afa93a88d2ab724233025ccfe1020ff639",
+    "target_digest": "89c03ec829699e1bc6f308972c3b0e856d4f1b4f619339a5e72a8ec7dea3ca92"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "András Hajnal"
+    ],
+    "locator": "On spanned subgraphs of graphs (1977), Section 4, final paragraph, printed p. 95 (PDF p. 16). The authors propose the power bound as a strengthening of the preceding induced-embedding statement.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and András Hajnal posed the conjecture and obtained a weaker general bound. Matija Bucić, Tung Nguyen, Alex Scott and Paul Seymour improved that general bound. Maria Chudnovsky, Alex Scott, Paul Seymour and Sophie Spirkl proved the five-cycle case. Tung Nguyen, Alex Scott and Paul Seymour proved the five-vertex path case, completing the five-vertex graphs with previous results. Tung H. Nguyen proved the path case for every length in a 2026 preprint and credits concurrent work by Google Research and DeepMind. Thomas F. Bloom compiled Problem 61 and the Formal Conjectures authors supplied the upstream Lean statement.\nPaul Erdős 和 András Hajnal 提出猜想并给出较弱的一般下界。Matija Bucić、Tung Nguyen、Alex Scott 和 Paul Seymour 改进了该下界。Maria Chudnovsky、Alex Scott、Paul Seymour 和 Sophie Spirkl 证明了五环情形。Tung Nguyen、Alex Scott 和 Paul Seymour 证明了五顶点路径情形，结合已有结果覆盖所有五顶点图。Tung H. Nguyen 在 2026 年预印本中证明了任意长度的路径情形，并注明 Google Research 与 DeepMind 的同期独立工作。Thomas F. Bloom 编纂了第 61 题，Formal Conjectures 作者提供了上游 Lean 陈述。",
+    "revision": "aa63a0c1778ca9978ca4539099b5b2528a683942",
+    "sha256": "51b6dc0c7685d83f13b6a0a9cf4e28afa93a88d2ab724233025ccfe1020ff639"
+  },
+  "source_digest": "51b6dc0c7685d83f13b6a0a9cf4e28afa93a88d2ab724233025ccfe1020ff639",
+  "sources": {
+    "README.md": {
+      "sha256": "51b6dc0c7685d83f13b6a0a9cf4e28afa93a88d2ab724233025ccfe1020ff639"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ m : ℕ, ∃ c : ℝ, 0 < c ∧\n  ∃ N : ℕ, ∀ (H : SimpleGraph (Fin m)) (n : ℕ), N ≤ n →\n    ∀ G : SimpleGraph (Fin n),\n      (¬ ∃ f : Fin m ↪ Fin n, ∀ u v : Fin m,\n        H.Adj u v ↔ G.Adj (f u) (f v)) →\n      ∃ S : Finset (Fin n), Real.rpow (n : ℝ) c ≤ (S.card : ℝ) ∧\n        ((∀ u ∈ S, ∀ v ∈ S, u ≠ v → G.Adj u v) ∨\n         (∀ u ∈ S, ∀ v ∈ S, u ≠ v → ¬ G.Adj u v))\n)\n",
+    "state": "preparing",
+    "target_digest": "89c03ec829699e1bc6f308972c3b0e856d4f1b4f619339a5e72a8ec7dea3ca92"
+  },
+  "target_id": "proposition"
+}
