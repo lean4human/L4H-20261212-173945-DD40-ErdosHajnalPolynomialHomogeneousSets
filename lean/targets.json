@@ -32,8 +32,8 @@
         "locator": "On spanned subgraphs of graphs (1977), Section 4, final paragraph, printed p. 95 (PDF p. 16). The authors propose the power bound as a strengthening of the preceding induced-embedding statement.",
         "path": "README.md",
         "prior_credit": "Paul Erdős and András Hajnal posed the conjecture and obtained a weaker general bound. Matija Bucić, Tung Nguyen, Alex Scott and Paul Seymour improved that general bound. Maria Chudnovsky, Alex Scott, Paul Seymour and Sophie Spirkl proved the five-cycle case. Tung Nguyen, Alex Scott and Paul Seymour proved the five-vertex path case, completing the five-vertex graphs with previous results. Tung H. Nguyen proved the path case for every length in a 2026 preprint and credits concurrent work by Google Research and DeepMind. Thomas F. Bloom compiled Problem 61 and the Formal Conjectures authors supplied the upstream Lean statement.\nPaul Erdős 和 András Hajnal 提出猜想并给出较弱的一般下界。Matija Bucić、Tung Nguyen、Alex Scott 和 Paul Seymour 改进了该下界。Maria Chudnovsky、Alex Scott、Paul Seymour 和 Sophie Spirkl 证明了五环情形。Tung Nguyen、Alex Scott 和 Paul Seymour 证明了五顶点路径情形，结合已有结果覆盖所有五顶点图。Tung H. Nguyen 在 2026 年预印本中证明了任意长度的路径情形，并注明 Google Research 与 DeepMind 的同期独立工作。Thomas F. Bloom 编纂了第 61 题，Formal Conjectures 作者提供了上游 Lean 陈述。",
-        "revision": "5cb010cc644691ea8d65d4c35f3b87b88159cb68",
-        "sha256": "25efbe26242e10925a66765645a4d5fd072867664e1cb52a7bd9cf721ad81aaf"
+        "revision": "aa63a0c1778ca9978ca4539099b5b2528a683942",
+        "sha256": "51b6dc0c7685d83f13b6a0a9cf4e28afa93a88d2ab724233025ccfe1020ff639"
       },
       "state": "preparing",
       "target_digest": "89c03ec829699e1bc6f308972c3b0e856d4f1b4f619339a5e72a8ec7dea3ca92"
