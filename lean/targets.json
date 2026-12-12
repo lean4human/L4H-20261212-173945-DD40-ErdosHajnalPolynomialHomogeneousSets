@@ -24,6 +24,30 @@
           "value": "若猜想成立，排除固定诱导子图就能把通常的对数级拉姆齐保证提升为正幂次下界。该目标让指数和阈值适用于同一顶点数的所有被禁图。"
         }
       },
+      "review": {
+        "boundary_cases": "Allow m = 0. The empty H embeds everywhere. For n = 0 a positive power of zero is zero and the empty set suffices, and for n = 1 the singleton suffices. For 2 ≤ n < N the all-orders form follows by reducing the exponent to make the bound at most two throughout this finite interval.",
+        "correspondence": {
+          "conclusion": "Some finite set of host vertices has real cardinality at least n^c and is pairwise adjacent or pairwise nonadjacent.",
+          "correspondence": "Take the contrapositive of the strengthened embedding implication on p. 95. Upstream Erdos61.erdos_61 and IsErdosHajnalLowerBound express eventuality for each H. For fixed m, finite min/max gives common c and N. In the other direction, instantiate at the order of H and relabel finite vertices. The adjacency biconditional is comap equality, and the existence of a homogeneous set of the required size is equivalent to the disjunction of maximum-size bounds. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/61.lean#L39-L51",
+          "definitions": "Printed p. 81 defines the graph spanned by a vertex set using all edges of the host on that set. This is the induced graph. Homogeneity for the two edge colors is a clique or independent set in the host.",
+          "hypotheses": "For every nonnegative order m, pick a positive real c and a natural threshold N. For each H on m vertices and host G on n vertices, assume n ≥ N and absence of an induced embedding of H.",
+          "reviewer": "site-review-Xrc1_XPvT6Rl2tdARByXIEvO4MLR0pt_Zy3ka2iK9RU",
+          "scope": "Bloom #61 has one general question. The improved lower bounds and named forbidden-graph cases are progress on it. Nguyen's Theorem 1.2 settles paths and 1.3 settles two further families, and the paragraph after Conjecture 1.1 explicitly records the unrestricted conjecture as open on 2026-10-20. https://www.erdosproblems.com/61 https://arxiv.org/html/2610.24887v2#S1.p2.1",
+          "source_statement": "Erdős and Hajnal, On spanned subgraphs of graphs (1977), §4 final paragraph, printed p. 95, PDF p. 16. The proposed replacement is n raised to ε_k. The preceding assertion takes all forbidden graphs of order k and all sufficiently large hosts satisfying the negative partition relation. https://old.renyi.hu/~p_erdos/1977-19.pdf#page=16"
+        },
+        "dependencies": "Mathlib supplies SimpleGraph, Fin, embedding, Finset, and Real.rpow. The correspondence uses elementary finite relabeling, finite min/max, monotonicity in the exponent at n ≥ 1, and the characterization of clique and independence numbers by finite maxima. The fixed Formal Conjectures source provides the corresponding statement.",
+        "domains": "Finite simple undirected graphs up to relabeling to Fin m and Fin n. The size comparison is in ℝ, using a positive real exponent and no integrality or rounding constraint on the power.",
+        "evidence": {
+          "audit_sha256": "26484fd5b0663f1339a33978630edfce756d6214954276803f4519c86991554b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "77e6a7805273da3fc9ec6823891dc4416a6e53d47c353d357c56e73faf8e8b71"
+        },
+        "nonvacuity": "Every finite threshold leaves arbitrarily large orders. For example, H equal to the two-vertex edge leaves arbitrarily large edgeless hosts. A positive exponent demands unbounded witness sizes.",
+        "preparer": "site-publication-aa63a0c1778ca9978ca4539099b5b2528a683942",
+        "reviewer": "site-review-Xrc1_XPvT6Rl2tdARByXIEvO4MLR0pt_Zy3ka2iK9RU",
+        "source_sha256": "51b6dc0c7685d83f13b6a0a9cf4e28afa93a88d2ab724233025ccfe1020ff639",
+        "target_digest": "89c03ec829699e1bc6f308972c3b0e856d4f1b4f619339a5e72a8ec7dea3ca92"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "aa63a0c1778ca9978ca4539099b5b2528a683942",
         "sha256": "51b6dc0c7685d83f13b6a0a9cf4e28afa93a88d2ab724233025ccfe1020ff639"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89c03ec829699e1bc6f308972c3b0e856d4f1b4f619339a5e72a8ec7dea3ca92"
     }
   }
