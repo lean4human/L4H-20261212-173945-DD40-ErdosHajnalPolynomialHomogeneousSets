@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-173945-DD40-ErdosHajnalPolynomialHomogeneousSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $m$, do there exist a real number $c>0$ and an integer threshold $N\\ge 0$, both depending only on $m$, with the following property? For every $m$-vertex graph $H$ and every $n$-vertex graph $G$ with $n\\ge N$, if $G$ contains no induced copy of $H$, then $G$ contains a clique or an independent set of at least $n^c$ vertices.",
+          "title": "Erdős–Hajnal conjecture on large cliques or independent sets",
+          "value": "Forbidding a fixed induced graph would raise the logarithmic Ramsey guarantee for a clique or independent set to a positive power of the graph order. The target makes the exponent and the threshold uniform over all forbidden graphs of a given order."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $m$，是否存在仅依赖于 $m$ 的实数 $c>0$ 和整数阈值 $N\\ge 0$，使得对每个有 $m$ 个顶点的图 $H$，以及每个有 $n$ 个顶点且 $n\\ge N$ 的图 $G$，若 $G$ 不含 $H$ 的诱导副本，则 $G$ 含有一个至少有 $n^c$ 个顶点的团或独立集？",
+          "title": "Erdős–Hajnal 猜想中的大团或大独立集",
+          "value": "若猜想成立，排除固定诱导子图就能把通常的对数级拉姆齐保证提升为正幂次下界。该目标让指数和阈值适用于同一顶点数的所有被禁图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Hajnal"
+        ],
+        "locator": "On spanned subgraphs of graphs (1977), Section 4, final paragraph, printed p. 95 (PDF p. 16). The authors propose the power bound as a strengthening of the preceding induced-embedding statement.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and András Hajnal posed the conjecture and obtained a weaker general bound. Matija Bucić, Tung Nguyen, Alex Scott and Paul Seymour improved that general bound. Maria Chudnovsky, Alex Scott, Paul Seymour and Sophie Spirkl proved the five-cycle case. Tung Nguyen, Alex Scott and Paul Seymour proved the five-vertex path case, completing the five-vertex graphs with previous results. Tung H. Nguyen proved the path case for every length in a 2026 preprint and credits concurrent work by Google Research and DeepMind. Thomas F. Bloom compiled Problem 61 and the Formal Conjectures authors supplied the upstream Lean statement.\nPaul Erdős 和 András Hajnal 提出猜想并给出较弱的一般下界。Matija Bucić、Tung Nguyen、Alex Scott 和 Paul Seymour 改进了该下界。Maria Chudnovsky、Alex Scott、Paul Seymour 和 Sophie Spirkl 证明了五环情形。Tung Nguyen、Alex Scott 和 Paul Seymour 证明了五顶点路径情形，结合已有结果覆盖所有五顶点图。Tung H. Nguyen 在 2026 年预印本中证明了任意长度的路径情形，并注明 Google Research 与 DeepMind 的同期独立工作。Thomas F. Bloom 编纂了第 61 题，Formal Conjectures 作者提供了上游 Lean 陈述。",
+        "revision": "5cb010cc644691ea8d65d4c35f3b87b88159cb68",
+        "sha256": "25efbe26242e10925a66765645a4d5fd072867664e1cb52a7bd9cf721ad81aaf"
+      },
+      "state": "preparing",
+      "target_digest": "89c03ec829699e1bc6f308972c3b0e856d4f1b4f619339a5e72a8ec7dea3ca92"
+    }
+  }
 }
