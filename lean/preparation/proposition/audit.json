@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 has one simple graph, and it embeds in every host.",
+      "clause": "uniform-parameters",
+      "conclusion": "Every forbidden graph of order m shares the chosen witnesses.",
+      "definitions": "m and N are natural numbers and c is a real number.",
+      "dependencies": "For each m there are finitely many graphs on Fin m. Start each N_H at one or greater, then take the minimum of the finitely many positive c_H and the maximum of the N_H.",
+      "hypotheses": "The constraint 0 < c is explicit.",
+      "nonvacuity": "Every fixed order has at least one graph. At order two, forbidding the edge still allows empty graphs of arbitrarily large order.",
+      "quantifiers": "Both witnesses c and N follow m and precede H, n and G.",
+      "scope_and_credit": "The 1977 paper uses an exponent ε_k and a threshold depending on order k. Bloom and the upstream declaration use per-graph witnesses, which yield the same claim by the finite min/max argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Orders zero and one give the corresponding empty and singleton vertex types.",
+      "clause": "graph-domain",
+      "conclusion": "Relabeling any finite graph of order m or n via a vertex bijection preserves the bounds and hypotheses.",
+      "definitions": "SimpleGraph provides symmetric, irreflexive adjacency, and Fin gives the prescribed finite number of labels.",
+      "dependencies": "Uses Mathlib SimpleGraph and Fin. The equivalence with the upstream finite-type formulation uses relabeling.",
+      "hypotheses": "Induced exclusion is expressed later as an implication antecedent.",
+      "nonvacuity": "All graphs of a fixed order are represented. Distinct labels impose no extra graph property.",
+      "quantifiers": "H and G range over all SimpleGraph values on their respective vertex sets.",
+      "scope_and_credit": "The graph model agrees with Erdős and Hajnal's definitions on printed p. 81.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A strict threshold in the 1977 paper becomes inclusive by incrementing it. A finite initial interval can be filled by reducing c. For n ≥ 2 any pair is homogeneous and one may require n^c ≤ 2 for the finitely many omitted n. The empty set and a singleton handle n = 0 and n = 1.",
+      "clause": "host-threshold",
+      "conclusion": "The claim covers every sufficiently large host within the class.",
+      "definitions": "n counts host vertices, and N is an inclusive eventual threshold.",
+      "dependencies": "Upstream eventually atTop on ℕ is the existence of a natural threshold.",
+      "hypotheses": "The proof obligation for the host applies whenever N ≤ n and the host omits H as an induced subgraph.",
+      "nonvacuity": "Any finite N leaves arbitrarily large orders to check.",
+      "quantifiers": "After fixing H, the property is required for all n satisfying N ≤ n and all hosts on Fin n.",
+      "scope_and_credit": "The threshold agrees with the asymptotic theorem on printed p. 95 and with the catalog's all-orders statement via the finite initial-interval argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At u = v both adjacency predicates are false. If n < m there is no injection.",
+      "clause": "induced-copy",
+      "conclusion": "The host subgraph induced by the image of f is isomorphic to H.",
+      "definitions": "The ↪ notation makes f injective. The biconditional preserves both edges and nonedges.",
+      "dependencies": "The pairwise equivalence is pointwise equality H = G.comap f in the upstream definition.",
+      "hypotheses": "The same f must obey the adjacency equivalence at every pair.",
+      "nonvacuity": "The identity works for a graph embedded in itself. A two-vertex edge has no induced copy in an edgeless graph.",
+      "quantifiers": "An embedding f is existentially quantified. The adjacency equivalence applies to all pairs u, v.",
+      "scope_and_credit": "This is the spanned-subgraph notion in the 1977 definitions and the induced-copy notion in Bloom's statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty forbidden graph embeds into every host. The case of a forbidden singleton is vacuous for all positive host orders.",
+      "clause": "forbidden-copy",
+      "conclusion": "With H excluded, there must be a homogeneous vertex set of the specified size.",
+      "definitions": "The negated embedding predicate defines the class of H-free hosts.",
+      "dependencies": "Taking the contrapositive of the proposed 1977 induced-embedding strengthening yields the homogeneous-set bound.",
+      "hypotheses": "Any induced embedding makes that host's antecedent false.",
+      "nonvacuity": "For H equal to a single edge, all edgeless graphs of arbitrarily large order remain in scope.",
+      "quantifiers": "The implication is inside the universal quantification over hosts and before the existential witness S.",
+      "scope_and_credit": "The catalog asks the same unrestricted implication. The proof of C5 or P5 establishes individual instances.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the positive power is zero. At n = 1 the power is one and a singleton suffices.",
+      "clause": "size-bound",
+      "conclusion": "The inequality is inclusive in the direction n^c ≤ |S|.",
+      "definitions": "S.card counts distinct vertices. Both sides of the inequality are real, with Real.rpow interpreting n raised to c.",
+      "dependencies": "Uses Mathlib real powers and finite-set cardinality. The upstream power is also real.",
+      "hypotheses": "The exponent is positive and the natural base n is nonnegative.",
+      "nonvacuity": "For any fixed c > 0 the lower bound tends to infinity with n.",
+      "quantifiers": "For each eligible G a finite vertex set S is chosen using the single exponent already fixed by m.",
+      "scope_and_credit": "This is the power bound proposed on p. 95. The general bounds of Erdős–Hajnal and Bucić–Nguyen–Scott–Seymour are subpolynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty sets and singletons meet either pairwise condition, subject to the size bound.",
+      "clause": "homogeneous-set",
+      "conclusion": "One of the two conditions holds for a set whose cardinality meets the lower bound.",
+      "definitions": "The two disjuncts express clique and independent set respectively.",
+      "dependencies": "Finite maxima give the equivalence with the upstream alternatives using indepNum and cliqueNum.",
+      "hypotheses": "Pairwise conditions apply to distinct vertices of S.",
+      "nonvacuity": "At n ≥ 2 a pair already witnesses one side. For fixed c > 0, sufficiently large n require more than a bounded-size pair.",
+      "quantifiers": "For the same S, either adjacency holds for every distinct pair in S or nonadjacency holds for every such pair.",
+      "scope_and_credit": "The disjunction is the monochromatic pair-set condition in the 1977 formulation and agrees with Bloom's text.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "77e6a7805273da3fc9ec6823891dc4416a6e53d47c353d357c56e73faf8e8b71",
+  "repository": "lean4human/L4H-20261212-173945-DD40-ErdosHajnalPolynomialHomogeneousSets",
+  "reviewer_operation": "site-review-Xrc1_XPvT6Rl2tdARByXIEvO4MLR0pt_Zy3ka2iK9RU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original authors are Paul Erdős and András Hajnal, verified on p. 80 of their 1977 scan and the archive entry. The last paragraph on printed p. 95 asks whether the induced-embedding theorem could hold with n raised to ε_k in place of the established subpolynomial threshold. Contraposition gives exactly the large clique-or-independent-set question. The catalog has one main question, and its linked UCSD entry concerns the historical C5 specialization, settled by Theorem 1.4 in Chudnovsky–Scott–Seymour–Spirkl. Neither the general bounds, the five-vertex result, nor the result for all paths changes the scope of the frozen target. The saved roles original-conjecture and open-as-of match the original paper and the dated 2026 statement. No reference is presented as a full proof or disproof of this target. The frozen formulation gives the complete yes/no question, in both directions, by the clause correspondences and the finite-order argument. https://old.renyi.hu/~p_erdos/1977-19.pdf#page=16 https://www.erdosproblems.com/61 https://arxiv.org/pdf/2102.04994v1#page=4 https://arxiv.org/html/2610.24887v2#S1.p2.1",
+  "source_digest": "51b6dc0c7685d83f13b6a0a9cf4e28afa93a88d2ab724233025ccfe1020ff639",
+  "target_id": "proposition"
+}
